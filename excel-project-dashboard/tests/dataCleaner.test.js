@@ -9,7 +9,7 @@ import {
 describe('Data Cleaner Utilities', () => {
   describe('formatDate', () => {
     test('should format Excel date serial number correctly', () => {
-      expect(formatDate(44197)).toBe('2020-12-31');
+      expect(formatDate(44197)).toBe('2021-01-01');
     });
 
     test('should format date string correctly', () => {

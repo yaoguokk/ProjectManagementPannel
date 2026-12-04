@@ -1,7 +1,7 @@
 <template>
   <Transition name="toast">
-    <div v-if="toast.show" class="toast-container" :class="toastClass">
-      <div class="toast-content">
+    <div v-if="toast.show" class="toast-container">
+      <div class="toast-content" :class="toastClass">
         <div class="toast-icon" :class="toast.type">
           <svg v-if="toast.type === 'success'" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
@@ -33,10 +33,10 @@ const { toast } = useToast();
 // 计算Toast样式类
 const toastClass = computed(() => {
   return {
-    'toast-success': toast.type === 'success',
-    'toast-error': toast.type === 'error',
-    'toast-warning': toast.type === 'warning',
-    'toast-info': toast.type === 'info'
+    'toast-success': toast.value.type === 'success',
+    'toast-error': toast.value.type === 'error',
+    'toast-warning': toast.value.type === 'warning',
+    'toast-info': toast.value.type === 'info'
   };
 });
 </script>
